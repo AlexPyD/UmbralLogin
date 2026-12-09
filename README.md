@@ -50,8 +50,6 @@ premium-notice: true # Set to false to hide the green premium title
 
 The guest dialog expires after 75 seconds. Use a unique 10–96 character server password. Minecraft displays the field as plain text while typing, and the connection is encrypted before the form opens. The SQLite database stores salted PBKDF2-HMAC-SHA256 hashes with 600,000 iterations. Five incorrect attempts of valid length lock the account for one minute.
 
-Upgrading from **AntesDelMundo**? With Paper stopped, replace the previous JAR and preserve the database. UmbralLogin detects an existing `plugins/AntesDelMundo/cuentas.db`. If both data folders contain a database, choose the intended one before opening the server. Guest UUIDs are derived from lowercased names and can differ from other offline-mode setups.
-
 ## Build and test
 
 On Windows with PowerShell 7.3 or later, pass a JDK 21 and an initialized Paper 1.21.11 build 132 directory containing `libraries/` and `versions/`:
