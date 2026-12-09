@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="logo.png" width="216" alt="UmbralLogin logo">
+  <img src="docs/logo.png" width="216" alt="UmbralLogin logo">
   <h1>UmbralLogin</h1>
   <p><strong>Guest login before world load. Verified premium sessions go straight in.</strong></p>
   <p>
@@ -7,10 +7,10 @@
     <img alt="Paper 1.21.11" src="https://img.shields.io/badge/Paper-1.21.11-2563eb">
     <img alt="Java 21" src="https://img.shields.io/badge/Java-21-ea580c">
   </p>
-  <p><a href="UmbralLogin-2.0.0-beta.2.jar">Download JAR</a> · <a href="UmbralLogin-2.0.0-beta.2-sources.zip">Source ZIP</a> · <a href="#quick-start">Quick start</a> · <a href="#languages">Languages</a> · <a href="#build-and-test">Build &amp; test</a></p>
+  <p><a href="https://github.com/AlexPyD/UmbralLogin/releases/tag/v2.0.0-beta.2">Download beta</a> · <a href="#quick-start">Quick start</a> · <a href="#languages">Languages</a> · <a href="#build-and-test">Build &amp; test</a></p>
 </div>
 
-<p align="center"><img src="login.png" width="880" alt="Native Minecraft sign-in dialog before the world loads, with a password field and a Sign in button."></p>
+<p align="center"><img src="docs/login.png" width="880" alt="Native Minecraft sign-in dialog before the world loads, with a password field and a Sign in button."></p>
 
 ## What players see
 
@@ -54,11 +54,10 @@ Upgrading from **AntesDelMundo**? With Paper stopped, replace the previous JAR a
 
 ## Build and test
 
-Extract the source ZIP. On Windows with PowerShell 7.3 or later, pass a JDK 21 and an initialized Paper 1.21.11 build 132 directory containing `libraries/` and `versions/`:
+On Windows with PowerShell 7.3 or later, pass a JDK 21 and an initialized Paper 1.21.11 build 132 directory containing `libraries/` and `versions/`:
 
 ```powershell
 ./compilar.ps1 -Servidor C:\Minecraft\Paper -Jdk C:\Java\jdk-21 -Probar
 ```
 
 The build produces `UmbralLogin.jar` in the project root. With online mode and secure profiles enabled, local integration tests covered the configuration-phase prompt, registration, incorrect passwords, and successful guest reconnection. A connection claiming an official name without a valid Minecraft session was rejected. The database test checks persistence, duplicate registration, case-insensitive lookup, and lockout.
-

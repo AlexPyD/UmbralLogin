@@ -1,0 +1,7 @@
+name: UmbralLogin
+version: 2.0.0-beta.2
+main: es.umbrallogin.Acceso
+api-version: '1.21.11'
+load: STARTUP
+description: Registro y acceso en el di?logo nativo anterior al mundo.
+
