@@ -1,0 +1,36 @@
+name: Publish beta 2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restore source tree and publish verified JAR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=2.0.0-beta.2
+          jar="UmbralLogin-$version.jar"
+          archive="UmbralLogin-$version-sources.zip"
+          echo "8568d50dcf260fa57dcfd39e963046efd77b19be92676de2605ed11a039bd604  $jar" | sha256sum -c
+          stage=$(mktemp -d)
+          cp "$jar" "$stage/"
+          unzip -q "$archive" -d "$stage"
+          source="$stage/UmbralLogin"
+          cp -R "$source/src" "$source/resources" "$source/tests" .
+          cp "$source/.gitignore" "$source/compilar.ps1" "$source/MANIFEST.MF" "$source/plugin.yml" .
+          mkdir -p docs
+          git mv logo.png login.png docs/
+          cp "$source/README.md" README.md
+          sed -i 's|<a href="#quick-start">Quick start</a>|<a href="https://github.com/AlexPyD/UmbralLogin/releases/tag/v2.0.0-beta.2">Download beta</a> · <a href="#quick-start">Quick start</a>|' README.md
+          git rm -- "$jar" "$archive"
+          git add -- README.md .gitignore compilar.ps1 MANIFEST.MF plugin.yml src resources tests
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Expose source tree and move the compiled JAR to Releases'
+          git push origin HEAD:main
+          gh release create "v$version" "$stage/$jar" --target "$(git rev-parse HEAD)" --prerelease --title "UmbralLogin $version" --notes 'Compiled plugin for Paper 1.21.11 build 132 and Java 21. Guest passwords are requested before world load. Verified premium sessions join directly. Supports English, Spanish, Portuguese and French.'
